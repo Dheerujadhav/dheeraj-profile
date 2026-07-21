@@ -8,11 +8,11 @@
   <style>
     :root {
       --bg: #061018;
-      --panel: rgba(255,255,255,.075);
-      --panel-strong: rgba(255,255,255,.11);
-      --text: #eef8ff;
-      --muted: #a8bdc9;
-      --soft: #7291a0;
+      --panel: rgba(255,255,255,.105);
+      --panel-strong: rgba(255,255,255,.14);
+      --text: #f6fcff;
+      --muted: #c4d5de;
+      --soft: #98b4c1;
       --cyan: #4de7ff;
       --blue: #4b7cff;
       --line: rgba(121,223,255,.2);
@@ -20,7 +20,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }a
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
@@ -36,7 +36,7 @@
       background:
         radial-gradient(circle at 75% 5%, rgba(77,231,255,.2), transparent 28rem),
         radial-gradient(circle at 10% 18%, rgba(75,124,255,.16), transparent 24rem),
-        linear-gradient(135deg,#07111a 0%,#07151f 48%,#0a1020 100%);
+        linear-gradient(135deg,#07111a 0%,#0a1724 48%,#0d1426 100%);
     }
 
     .grid-glow {
@@ -142,12 +142,15 @@
       line-height: .87;
       letter-spacing: -.08em;
       margin-bottom: 24px;
+      color: #ffffff;
+      text-shadow: 0 0 34px rgba(77,231,255,.16);
     }
     h2 {
       font-size: clamp(2rem, 5vw, 4.3rem);
       line-height: .98;
       letter-spacing: -.055em;
       margin-bottom: 0;
+      color: #ffffff;
     }
     h3 {
       font-size: 1.15rem;
@@ -157,7 +160,7 @@
 
     .headline {
       max-width: 680px;
-      color: #cfe2ea;
+      color: #e1f2f7;
       font-size: clamp(1.08rem, 2vw, 1.35rem);
       line-height: 1.65;
       margin-bottom: 28px;
@@ -201,6 +204,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-top: 32px;
+      align-items: stretch;
     }
 
     .card, .stats div, .about-card, .contact {
@@ -264,29 +268,52 @@
 
     @keyframes rotate { to { transform: rotate(360deg); } }
 
-    .orb {
-      width: 148px;
-      height: 148px;
+    .profile-photo {
+      width: min(55%, 240px);
+      aspect-ratio: 1;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 40% 35%, rgba(255,255,255,.9), transparent 9%),
-        radial-gradient(circle at 45% 45%, var(--cyan), rgba(77,231,255,.12) 58%, transparent 72%);
-      border: 1px solid rgba(77,231,255,.72);
-      box-shadow: 0 0 70px rgba(77,231,255,.62);
-      animation: pulse 2.8s ease-in-out infinite;
+      border: 1px solid rgba(77,231,255,.82);
+      box-shadow: 0 0 70px rgba(77,231,255,.46);
       position: relative;
       z-index: 2;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, rgba(77,231,255,.3), transparent 44%), rgba(5,20,30,.86);
+      display: grid;
+      place-items: center;
     }
 
-    @keyframes pulse {
-      50% { transform: scale(1.06); filter: brightness(1.2); }
+    .profile-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(255,255,255,.18), transparent 28%),
+        linear-gradient(180deg, transparent 46%, rgba(1,10,18,.34));
+      pointer-events: none;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .profile-photo-fallback {
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: clamp(2.4rem, 8vw, 5rem);
+      letter-spacing: -.06em;
+      text-shadow: 0 0 30px rgba(77,231,255,.42);
     }
 
     .signal-card {
       position: absolute;
       left: 28px;
       right: 28px;
-      bottom: 28px;
+      bottom: 8px;
       border: 1px solid var(--line);
       border-radius: 24px;
       background: rgba(1,10,18,.72);
@@ -295,7 +322,7 @@
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      color: #cbe4ee;
+      color: #e2f5fb;
       line-height: 1.45;
     }
 
@@ -360,7 +387,7 @@
     }
 
     .section-heading > p {
-      color: var(--muted);
+      color: #c9dce4;
       line-height: 1.65;
       margin-bottom: 0;
     }
@@ -377,6 +404,9 @@
       border-radius: 30px;
       padding: 26px;
       transition: 180ms ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
     .card:hover {
@@ -396,7 +426,7 @@
     }
 
     .card p:not(.impact), .timeline-card li, .education-card p, .innovation p {
-      color: var(--muted);
+      color: #c9dce4;
       line-height: 1.65;
     }
 
@@ -409,7 +439,7 @@
     .chips span {
       border: 1px solid var(--line);
       background: rgba(255,255,255,.06);
-      color: #cfe7ee;
+      color: #e0f3f8;
       border-radius: 999px;
       padding: 8px 10px;
       font-size: .86rem;
@@ -512,9 +542,9 @@
         min-height: 380px;
         border-radius: 30px;
       }
-      .orb {
-        width: 124px;
-        height: 124px;
+      .profile-photo {
+        width: min(72%, 270px);
+        height: auto;
       }
       .hero-card::after {
         width: 240px;
@@ -552,8 +582,8 @@
         <p class="eyebrow">AI Engineer</p>
         <h1>Dheeraj Naik Jadhav</h1>
         <p class="headline">
-          I build practical AI, GenAI, analytics, and data-platform solutions for manufacturing,
-          supply chain, quality, and shopfloor decision-making.
+          I design and deploy AI, GenAI, analytics, and data applications that convert
+          complex manufacturing and business problems into practical digital solutions.
         </p>
         <div class="cta-row">
           <a class="button primary" href="https://www.linkedin.com/in/jadhav-dheeraj-naik-79b355137" target="_blank" rel="noreferrer">View LinkedIn</a>
@@ -566,10 +596,13 @@
       </div>
 
       <div class="hero-card" aria-label="AI profile summary card">
-        <div class="profile-photo" role="img" aria-label="Profile photo. Replace profile.jpg with your picture."></div>
+        <div class="profile-photo" aria-label="Profile photo">
+          <img id="profileImage" src="profile.jpg" alt="Dheeraj Naik Jadhav profile photo" />
+          <span id="profileFallback" class="profile-photo-fallback" hidden>DNJ</span>
+        </div>
         <div class="signal-card">
           <span class="status-dot"></span>
-          <p>Available for AI Engineer, Senior Data analyst, and Digital transformation lead roles.</p>
+          <p>Available for AI Engineer, Senior Data Analyst, and Digital Transformation Lead roles.</p>
         </div>
         <div class="hud-lines"><span></span><span></span><span></span></div>
       </div>
@@ -579,12 +612,12 @@
       <div class="section-label">Profile</div>
       <div class="about-card">
         <p>
-          AI Engineer supporting manufacturing, logistics, quality, and value-chain functions by
+          AI Engineer supporting manufacturing, supply chain, logistics and quality functions by
           identifying high-impact business cases and converting operational challenges into
-          data-driven solutions. My work spans  GenAI, RAG Pipelines, Agentic AI, Machine Learning, data analysis, PowerBI dashboards,
+          data-driven solutions. My work spans GenAI, RAG pipelines, Agentic AI, Machine Learning, data analysis, Power BI dashboards,
           web applications, and data pipelines.
         </p>
-       
+        
       </div>
     </section>
 
@@ -593,26 +626,28 @@
         <div>
           <p class="eyebrow">Selected work</p>
           <h2>Projects</h2>
+        </div>
        
+      </div>
 
       <div class="project-grid">
         <article class="card">
-          <p class="impact">Reduced quality rejections by 15%</p>
+        
           <h3>Quality Rejection Diagnosis using Generative AI</h3>
-          <p>Led an end-to-end GenAI solution using OpenAI API and a RAG-based analytical approach to diagnose recurring functional test bench defects, identify patterns, infer likely root causes, and prescribe corrective actions.</p>
+          <p>Led an end-to-end GenAI solution using LLM API's and a RAG-based analytical approach to diagnose recurring functional test bench defects, identify patterns, infer likely root causes, and prescribe corrective actions.</p>
         </article>
         <article class="card">
-          <p class="impact">Delivered 1.75 mINR cost savings</p>
+         
           <h3>Inventory Optimization & Demand Forecasting</h3>
           <p>Built a machine-learning forecasting solution for child component demand and integrated the insights into web-based workflows for supply-chain decision-making.</p>
         </article>
         <article class="card">
-          <p class="impact">Real-time breakdown diagnosis</p>
+         
           <h3>Agentic AI for Maintenance</h3>
-          <p>Developed an Agentic AI solution in Microsoft Copilot Studio using MES pipelines, machine error codes, breakdown logs, and operational context to recommend root causes and troubleshooting actions.</p>
+          <p>Developed an Agentic AI solution in Microsoft Copilot Studio by creating data pipelines from azure, machine error codes, breakdown logs, and operational context to recommend root causes and troubleshooting actions.</p>
         </article>
         <article class="card">
-          <p class="impact">Analytics-ready shopfloor data</p>
+         
           <h3>Industrial Data Pipeline Development</h3>
           <p>Built scalable pipelines across Oracle, PostgreSQL, MySQL, Azure, and machine-generated files including DFQ, DAT, and XML to power reporting and manufacturing decision support.</p>
         </article>
@@ -634,7 +669,7 @@
           </div>
         </article>
         <article class="card">
-          <h3>Data analytics</h3>
+          <h3>Data Analytics</h3>
           <div class="chips">
             <span>Python</span><span>SQL</span><span>Pandas</span><span>NumPy</span><span>Oracle DB</span><span>PostgreSQL</span><span>MySQL</span><span>Azure Databricks</span>
           </div>
@@ -658,8 +693,8 @@
         <h3>Data Scientist / Deputy Manager</h3>
         <p class="company">Bosch Ltd.</p>
         <ul>
-          <li>Support manufacturing, logistics, quality, and value-chain teams by converting operational problems into practical AI, ML, analytics, and digital solutions.</li>
-          <li>Work with cross-functional stakeholders across IPN plants to define business value, assess feasibility, deploy solutions, and drive adoption.</li>
+          <li>Support manufacturing, logistics, supply chain, and quality teams by converting operational problems into practical AI, ML, analytics, and digital solutions.</li>
+          <li>Work with cross-functional stakeholders across global plants and region india to define business value, assess feasibility, deploy solutions, and drive adoption.</li>
           <li>Guide interns and junior contributors while managing multiple digital and analytics initiatives in parallel.</li>
         </ul>
       </article>
@@ -680,15 +715,20 @@
           <div><strong>CGPA 7.34</strong><span>2019</span></div>
         </div>
         <div class="education-row">
-          <div><h3>Senior Secondary</h3><p>Board of Intermediate, Andhra Pradesh</p></div>
+          <div><h3>Senior Secondary</h3><p>Board of Intermediate, Telangana</p></div>
           <div><strong>92.9%</strong><span>2015</span></div>
         </div>
+        <div class="education-row">
+          <div><h3>Secondary</h3><p>State Board, Andhra Pradesh</p></div>
+          <div><strong>9.8</strong><span>2013</span></div>
+        </div>
        
-     
+      </div>
     </section>
 
     <section id="contact" class="section contact">
       <p class="eyebrow">Contact</p>
+     
       <div class="cta-row center">
         <a class="button primary" href="https://www.linkedin.com/in/jadhav-dheeraj-naik-79b355137" target="_blank" rel="noreferrer">LinkedIn Profile</a>
         <a class="button" href="resume.pdf" target="_blank" rel="noreferrer">Download Resume</a>
@@ -696,5 +736,21 @@
       </div>
     </section>
   </main>
+  <script>
+    const profileImage = document.getElementById("profileImage");
+    const profileFallback = document.getElementById("profileFallback");
+    const imageCandidates = ["profile.jpg", "profile.jpeg", "profile.png", "Profile.jpg", "Profile.jpeg", "Profile.png", "photo.jpg", "photo.jpeg", "photo.png"];
+    let imageIndex = 0;
+
+    profileImage.addEventListener("error", () => {
+      imageIndex += 1;
+      if (imageIndex < imageCandidates.length) {
+        profileImage.src = imageCandidates[imageIndex];
+      } else {
+        profileImage.hidden = true;
+        profileFallback.hidden = false;
+      }
+    });
+  </script>
 </body>
 </html>
